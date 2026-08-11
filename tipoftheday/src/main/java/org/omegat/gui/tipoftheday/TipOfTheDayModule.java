@@ -73,7 +73,7 @@ public final class TipOfTheDayModule {
 
         @Override
         public void onApplicationStartup() {
-            if (ENABLED) {
+            if (ENABLED && TipOfTheDayUtils.hasIndex()) {
                 initUI();
                 initMenu();
                 if (!Preferences.isFirstRun()) {
