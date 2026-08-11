@@ -43,6 +43,7 @@ import tokyo.northside.tipoftheday.TipOfTheDay;
 import org.omegat.core.Core;
 import org.omegat.util.Log;
 import org.omegat.util.Preferences;
+import org.omegat.util.StringUtil;
 import org.omegat.util.gui.UIDesignManager;
 
 import static org.omegat.gui.tipoftheday.TipOfTheDayModule.ENABLED;
@@ -81,7 +82,7 @@ public final class TipOfTheDayController {
         //
         String current = Preferences.getPreference(TIPOFTHEDAY_CURRENT_TIP);
         int currentTip = 0;
-        if (current != null) {
+        if (!StringUtil.isEmpty(current)) {
             try {
                 currentTip = (Integer.parseInt(current) + 1) % totd.getModel().getTipCount();
             } catch (NumberFormatException ex) {
